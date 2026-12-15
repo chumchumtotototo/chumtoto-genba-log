@@ -247,7 +247,6 @@ main{padding-bottom:120px}
     </section>
 
     <footer class="wrap foot">
-      <p class="warn" id="novNote"></p>
       <p>非公式のファン制作ページです。日時・会場などは変更される場合があります。最新情報は公式サイトでご確認ください。</p>
       <p>チェック内容・ハンドルネーム・推しメンは、この端末のブラウザ内にだけ保存されます。どこにも送信されません。</p>
     </footer>
@@ -757,8 +756,6 @@ function drawCard(r){
 
 /* ---------- init ---------- */
 (function init(){
-  var nov=EVENTS.filter(function(e){return e.date.slice(0,7)==='2026-11';}).length;
-  $('#novNote').textContent='※ 2026年11月は'+nov+'件しか確認できていません。網羅できていない可能性があります。';
   applyTheme(); applyFilters(); refresh();
   document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh();});
 })();
