@@ -714,9 +714,9 @@ function drawCard(r){
   c.fillText(attPrefs+' / '+schedPrefs+' 都道府県に参加',W-100,1245);
   c.textAlign='left';
   rr(c,64,1270,952,470,16);c.fillStyle='#fbeef5';c.fill();
-  rr(c,845,1605,165,130,11);c.fillStyle='#fff8fb';c.fill();
-  c.fillStyle='#1a1014';c.font='800 18px '+FONT;c.fillText('沖縄（本島周辺）',855,1635);
-  c.save();c.translate(121,1284);
+  rr(c,783,1599,180,130,11);c.fillStyle='#fff8fb';c.fill();
+  c.fillStyle='#1a1014';c.font='800 18px '+FONT;c.fillText('沖縄（本島周辺）',793,1629);
+  c.save();c.translate(59,1278);
   MAP_NAMES.forEach(function(n,idx){
     var i=r.byPref[n], p=new Path2D(MAP_PATHS[idx]);
     if(i&&i.att>0) c.fillStyle='#FF6B9D';
