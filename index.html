@@ -677,12 +677,12 @@ function drawCard(r){
   rr(c,100,374,cw,68,34);c.fillStyle=oshiFill(100,100+cw);c.fill();
   c.fillStyle=INK;c.textBaseline='middle';c.fillText(chipText,128,409);c.textBaseline='alphabetic';
   // big number
-  c.textAlign='center';c.fillStyle='#9e8891';c.font='700 34px '+FONT;c.fillText('参加した現場',W/2,552);
-  c.font='800 300px '+FONT;var nw=c.measureText(String(r.count)).width;
-  c.font='800 96px '+FONT;var uw=c.measureText('回').width;
+  c.textAlign='center';c.fillStyle='#9e8891';c.font='700 36px '+FONT;c.fillText('参加した現場',W/2,530);
+  c.font='800 250px '+FONT;var nw=c.measureText(String(r.count)).width;
+  c.font='800 130px '+FONT;var uw=c.measureText('回').width;
   var sx=(W-(nw+16+uw))/2;c.textAlign='left';
-  c.fillStyle=oshiFill(sx,sx+nw);c.font='800 300px '+FONT;c.fillText(String(r.count),sx,790);
-  c.fillStyle='#f5f0f2';c.font='800 96px '+FONT;c.fillText('回',sx+nw+16,790);
+  c.fillStyle=oshiFill(sx,sx+nw);c.font='800 250px '+FONT;c.fillText(String(r.count),sx,770);
+  c.fillStyle='#f5f0f2';c.font='800 130px '+FONT;c.fillText('回',sx+nw+16,770);
   // rate
   c.fillStyle='#9e8891';c.font='700 34px '+FONT;c.fillText('現場参加率',100,880);
   c.textAlign='right';c.fillStyle='#f5f0f2';c.font='800 64px '+FONT;c.fillText(fmt1(r.rate)+'%',W-100,884);
@@ -730,10 +730,10 @@ function drawCard(r){
   // Hong Kong inset on the map (only when HK events exist)
   var ov=r.byPref['海外']||{att:0,all:0};
   if(ov.all>0){
-    rr(c,470,1658,190,68,12);c.fillStyle='#fff8fb';c.fill();
-    c.beginPath();c.arc(492,1692,9,0,Math.PI*2);c.fillStyle=ov.att>0?'#FF6B9D':'#c9a7ff';c.fill();
-    c.fillStyle='#1a1014';c.font='800 24px '+FONT;c.fillText('香港',512,1686);
-    c.fillStyle='#9e8891';c.font='700 20px '+FONT;c.fillText(ov.att>0?ov.att+'回参加':'開催あり',512,1714);
+    rr(c,80,1286,190,68,12);c.fillStyle='#fff8fb';c.fill();
+    c.beginPath();c.arc(102,1320,9,0,Math.PI*2);c.fillStyle=ov.att>0?'#FF6B9D':'#c9a7ff';c.fill();
+    c.fillStyle='#1a1014';c.font='800 24px '+FONT;c.fillText('香港',122,1314);
+    c.fillStyle='#9e8891';c.font='700 20px '+FONT;c.fillText(ov.att>0?ov.att+'回参加':'開催あり',122,1342);
   }
   // map legend
   var legY=1788, gAtt=0, gHas=0, gNone=0;
