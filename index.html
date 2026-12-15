@@ -410,7 +410,6 @@ function noteOf(e){
           (e.pref?'<span>'+esc(e.pref)+'</span>':'')+'</span>'+
         '<span class="ev-sub"><span class="tag"></span>'+mem+
           (note?'<span>'+esc(note)+'</span>':'')+
-          (e.url?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">公式ページ</a>':'')+'</span>'+
       '</span>';
     grp.body.appendChild(label);
     var hay=[titleOf(e),e.place,e.kind,e.pref,(e.members||[]).join(' '),note,e.date].join(' ').toLowerCase();
