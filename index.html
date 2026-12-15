@@ -622,7 +622,7 @@ function showResult(s){
       '<div class="sc"><small>参加数</small><b>'+r.count+'<i>回</i></b><span class="sub2">参加日数 '+r.days+'日</span></div>'+
       '<div class="sc"><small>参加率</small><b>'+fmt1(r.rate)+'<i>%</i></b><span class="sub2">'+r.count+' / 開催済み'+r.held+'件</span></div>'+
     '</div>'+
-    '<div class="card-wrap"><img id="cardImg" alt="リザルトカード" width="1080" height="2360"></div>'+
+    '<div class="card-wrap"><img id="cardImg" alt="リザルトカード" width="1080" height="2240"></div>'+
     '<p class="hint" id="cardHint">カードを作成中…</p>'+
     '<div class="share" id="share"></div>';
   $('#main').hidden=true; res.hidden=false; window.scrollTo(0,0);
@@ -672,7 +672,7 @@ var FONT='-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans J
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function fit(c,text,maxW,weight,start,min){var s=start;while(s>min){c.font=weight+' '+s+'px '+FONT;if(c.measureText(text).width<=maxW)break;s-=2;}c.font=weight+' '+s+'px '+FONT;return s;}
 function drawCard(r){
-  var W=1080,H=2360,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var W=1080,H=2240,cv=document.createElement('canvas');cv.width=W;cv.height=H;
   var c=cv.getContext('2d'), o=r.oshi;
   function oshiFill(x0,x1){
     if(o.key!=='all') return o.hex;
@@ -694,27 +694,30 @@ function drawCard(r){
   c.textBaseline='alphabetic';c.textAlign='left';
   c.fillStyle='#f5f0f2';c.font='800 54px '+FONT;c.fillText('ChumToto 現場ログ 2026',100,170);
   c.fillStyle='#9e8891';c.font='700 26px '+FONT;c.fillText('GENBA LOG  /  FAN RESULT',100,218);
-  // handle
-  c.fillStyle='#f5f0f2';fit(c,r.handle,W-200,'800',84,40);c.fillText(r.handle,100,340);
-  // oshi chip
-  var chipText='推し  '+o.name;c.font='800 34px '+FONT;var cw=c.measureText(chipText).width+56;
-  rr(c,100,374,cw,68,34);c.fillStyle=oshiFill(100,100+cw);c.fill();
-  c.fillStyle=INK;c.textBaseline='middle';c.fillText(chipText,128,409);c.textBaseline='alphabetic';
+  // handle + oshi chip on one line
+  var chipText='推し  '+o.name;
+  c.font='800 34px '+FONT;var cw=c.measureText(chipText).width+56;
+  var hs=fit(c,r.handle,W-200-cw-24,'800',84,40);
+  c.fillStyle='#f5f0f2';c.fillText(r.handle,100,340);
+  var hw=c.measureText(r.handle).width;
+  var chipX=100+hw+24, chipY=Math.round(340-hs*0.36-34);
+  rr(c,chipX,chipY,cw,68,34);c.fillStyle=oshiFill(chipX,chipX+cw);c.fill();
+  c.fillStyle=INK;c.textBaseline='middle';c.fillText(chipText,chipX+28,chipY+34);c.textBaseline='alphabetic';
   // big number
-  c.textAlign='center';c.fillStyle='#9e8891';c.font='700 36px '+FONT;c.fillText('参加した現場',W/2,530);
-  c.font='800 250px '+FONT;var nw=c.measureText(String(r.count)).width;
-  c.font='800 130px '+FONT;var uw=c.measureText('回').width;
+  c.textAlign='center';c.fillStyle='#9e8891';c.font='700 36px '+FONT;c.fillText('参加した現場',W/2,470);
+  c.font='800 200px '+FONT;var nw=c.measureText(String(r.count)).width;
+  c.font='800 100px '+FONT;var uw=c.measureText('回').width;
   var sx=(W-(nw+16+uw))/2;c.textAlign='left';
-  c.fillStyle=oshiFill(sx,sx+nw);c.font='800 250px '+FONT;c.fillText(String(r.count),sx,770);
-  c.fillStyle='#f5f0f2';c.font='800 130px '+FONT;c.fillText('回',sx+nw+16,770);
+  c.fillStyle=oshiFill(sx,sx+nw);c.font='800 200px '+FONT;c.fillText(String(r.count),sx,690);
+  c.fillStyle='#f5f0f2';c.font='800 100px '+FONT;c.fillText('回',sx+nw+16,690);
   // rate
-  c.fillStyle='#9e8891';c.font='700 34px '+FONT;c.fillText('現場参加率',100,880);
-  c.textAlign='right';c.fillStyle='#f5f0f2';c.font='800 64px '+FONT;c.fillText(fmt1(r.rate)+'%',W-100,884);
-  rr(c,100,912,W-200,26,13);c.fillStyle='rgba(255,255,255,.10)';c.fill();
-  var bw=(W-200)*Math.min(100,r.rate)/100;if(bw>0){rr(c,100,912,Math.max(bw,26),26,13);c.fillStyle=oshiFill(100,W-100);c.fill();}
-  c.textAlign='left';c.fillStyle='#9e8891';c.font='600 26px '+FONT;c.fillText(r.count+' / '+r.held+' 現場（開催済み）',100,980);
+  c.fillStyle='#9e8891';c.font='700 34px '+FONT;c.fillText('現場参加率',100,820);
+  c.textAlign='right';c.fillStyle='#f5f0f2';c.font='800 64px '+FONT;c.fillText(fmt1(r.rate)+'%',W-100,824);
+  rr(c,100,852,W-200,26,13);c.fillStyle='rgba(255,255,255,.10)';c.fill();
+  var bw=(W-200)*Math.min(100,r.rate)/100;if(bw>0){rr(c,100,852,Math.max(bw,26),26,13);c.fillStyle=oshiFill(100,W-100);c.fill();}
+  c.textAlign='left';c.fillStyle='#9e8891';c.font='600 26px '+FONT;c.fillText(r.count+' / '+r.held+' 現場（開催済み）',100,920);
   // boxes
-  var bwid=(W-200-48)/3, by=1010, bh=170;
+  var bwid=(W-200-48)/3, by=950, bh=170;
   var boxes=[
     {l:'参加日数',v:r.days+'日',s:''},
     r.percentile!==null?{l:'現場ランキング',v:'上位'+fmt1(r.percentile)+'%',s:(r.rank!==null&&r.total?r.rank+'位 / '+r.total+'人':'')}
@@ -731,16 +734,16 @@ function drawCard(r){
   });
   // map
   c.textAlign='left';c.fillStyle='#f5f0f2';c.font='800 34px '+FONT;
-  c.fillText('現場の日本地図',100,1245);
+  c.fillText('現場の日本地図',100,1185);
   var attPrefs=0, schedPrefs=0;
   MAP_NAMES.forEach(function(n){var i=r.byPref[n];if(i&&i.all>0)schedPrefs++;if(i&&i.att>0)attPrefs++;});
   c.textAlign='right';c.fillStyle='#9e8891';c.font='700 26px '+FONT;
-  c.fillText(attPrefs+' / '+schedPrefs+' 都道府県に参加',W-100,1245);
+  c.fillText(attPrefs+' / '+schedPrefs+' 都道府県に参加',W-100,1185);
   c.textAlign='left';
-  rr(c,64,1270,952,470,16);c.fillStyle='#fbeef5';c.fill();
-  rr(c,783,1599,180,130,11);c.fillStyle='#fff8fb';c.fill();
-  c.fillStyle='#1a1014';c.font='800 18px '+FONT;c.fillText('沖縄（本島周辺）',793,1629);
-  c.save();c.translate(59,1278);
+  rr(c,64,1210,952,470,16);c.fillStyle='#fbeef5';c.fill();
+  rr(c,783,1539,180,130,11);c.fillStyle='#fff8fb';c.fill();
+  c.fillStyle='#1a1014';c.font='800 18px '+FONT;c.fillText('沖縄（本島周辺）',793,1569);
+  c.save();c.translate(59,1218);
   MAP_NAMES.forEach(function(n,idx){
     var i=r.byPref[n], p=new Path2D(MAP_PATHS[idx]);
     if(i&&i.att>0) c.fillStyle='#FF6B9D';
@@ -754,13 +757,13 @@ function drawCard(r){
   // Hong Kong inset on the map (only when HK events exist)
   var ov=r.byPref['海外']||{att:0,all:0};
   if(ov.all>0){
-    rr(c,80,1286,190,68,12);c.fillStyle='#fff8fb';c.fill();
-    c.beginPath();c.arc(102,1320,9,0,Math.PI*2);c.fillStyle=ov.att>0?'#FF6B9D':'#c9a7ff';c.fill();
-    c.fillStyle='#1a1014';c.font='800 24px '+FONT;c.fillText('香港',122,1314);
-    c.fillStyle='#9e8891';c.font='700 20px '+FONT;c.fillText(ov.att>0?ov.att+'回参加':'開催あり',122,1342);
+    rr(c,80,1226,190,68,12);c.fillStyle='#fff8fb';c.fill();
+    c.beginPath();c.arc(102,1260,9,0,Math.PI*2);c.fillStyle=ov.att>0?'#FF6B9D':'#c9a7ff';c.fill();
+    c.fillStyle='#1a1014';c.font='800 24px '+FONT;c.fillText('香港',122,1254);
+    c.fillStyle='#9e8891';c.font='700 20px '+FONT;c.fillText(ov.att>0?ov.att+'回参加':'開催あり',122,1282);
   }
   // map legend
-  var legY=1788, gAtt=0, gHas=0, gNone=0;
+  var legY=1728, gAtt=0, gHas=0, gNone=0;
   MAP_NAMES.forEach(function(n){var i=r.byPref[n];if(i&&i.att>0)gAtt++;else if(i&&i.all>0)gHas++;else gNone++;});
   var legs=[
     {l:'参加あり '+gAtt,c:'#FF6B9D'},
@@ -775,10 +778,10 @@ function drawCard(r){
   });
   // monthly bar chart
   c.textAlign='left';c.fillStyle='#f5f0f2';c.font='800 34px '+FONT;
-  c.fillText('月別参加数',100,1880);
+  c.fillText('月別参加数',100,1800);
   var byMonth=r.byMonth||[0,0,0,0,0,0,0,0,0,0,0,0];
   var mx=1; byMonth.forEach(function(n){if(n>mx)mx=n;});
-  var chX0=100, chX1=W-100, chW=(chX1-chX0)/12, baseY=2190, chH=230;
+  var chX0=100, chX1=W-100, chW=(chX1-chX0)/12, baseY=2070, chH=180;
   c.fillStyle='rgba(255,255,255,.15)';c.fillRect(chX0,baseY,chX1-chX0,2);
   var barFill=oshiFill(chX0,chX1);
   byMonth.forEach(function(n,i){
@@ -790,7 +793,7 @@ function drawCard(r){
   });
   c.textAlign='left';
   // footer
-  c.textAlign='center';c.fillStyle=o.key==='all'?'#FF6B9D':o.hex;c.font='700 30px '+FONT;c.fillText('#ChumToto  #現場ログ2026',W/2,2270);
+  c.textAlign='center';c.fillStyle=o.key==='all'?'#FF6B9D':o.hex;c.font='700 30px '+FONT;c.fillText('#ChumToto  #現場ログ2026',W/2,2150);
   return cv;
 }
 
