@@ -728,6 +728,14 @@ function drawCard(r){
   c.strokeStyle='#fffaf7';c.lineWidth=1.4;c.lineJoin='round';
   MAP_NAMES.forEach(function(n,idx){c.stroke(new Path2D(MAP_PATHS[idx]));});
   c.restore();
+  // Hong Kong inset on the map (only when HK events exist)
+  var ov=r.byPref['海外']||{att:0,all:0};
+  if(ov.all>0){
+    rr(c,470,1658,190,68,12);c.fillStyle='#fff8fb';c.fill();
+    c.beginPath();c.arc(492,1692,9,0,Math.PI*2);c.fillStyle=ov.att>0?'#FF6B9D':'#c9a7ff';c.fill();
+    c.fillStyle='#1a1014';c.font='800 24px '+FONT;c.fillText('香港',512,1686);
+    c.fillStyle='#9e8891';c.font='700 20px '+FONT;c.fillText(ov.att>0?ov.att+'回参加':'開催あり',512,1714);
+  }
   // map legend
   var legY=1788, gAtt=0, gHas=0, gNone=0;
   MAP_NAMES.forEach(function(n){var i=r.byPref[n];if(i&&i.att>0)gAtt++;else if(i&&i.all>0)gHas++;else gNone++;});
@@ -742,11 +750,6 @@ function drawCard(r){
     c.fillStyle='#f5f0f2';c.font='800 24px '+FONT;c.fillText(s.l,lx+33,legY+19);
     lx+=33+c.measureText(s.l).width+44;
   });
-  var ov=r.byPref['海外']||{att:0,all:0};
-  if(ov.all>0){
-    c.fillStyle='#f5f0f2';c.font='800 24px '+FONT;
-    c.fillText('香港：'+(ov.att>0?ov.att+'回参加':'開催あり・未参加'),100,legY+63);
-  }
   // footer
   c.textAlign='center';c.fillStyle=o.key==='all'?'#FF6B9D':o.hex;c.font='700 30px '+FONT;c.fillText('#ChumToto  #現場ログ2026',W/2,1900);
   return cv;
