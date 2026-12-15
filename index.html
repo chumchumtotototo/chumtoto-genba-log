@@ -132,6 +132,14 @@ select{width:100%;padding:10px 8px;border-radius:12px;border:1px solid var(--lin
 .pref-row{display:grid;grid-template-columns:64px 1fr 62px;gap:10px;align-items:center;padding:6px 0;font-size:13px}
 .pref-row .track{height:9px}
 .pref-row em{font-style:normal;font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.mchart{display:flex;gap:4px;height:168px}
+.mcol{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.mval{font-size:11.5px;font-weight:800;height:16px;line-height:16px;font-variant-numeric:tabular-nums}
+.mval.zero{color:var(--muted);font-weight:600}
+.mbar-wrap{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.mbar{width:72%;max-width:30px;border-radius:5px 5px 0 0;background:var(--oshi)}
+.mbar.zero{height:2px!important;background:rgba(255,255,255,.14)}
+.mlab{font-size:11px;color:var(--muted);margin-top:6px;height:14px;line-height:14px;white-space:nowrap}
 
 /* bar */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(13,8,10,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
@@ -233,6 +241,11 @@ main{padding-bottom:120px}
         <h2>現場参加率 <span id="rateSub"></span></h2>
         <div class="track"><div id="rateBar" style="width:0%"></div></div>
         <p class="cap">分母は「今日までに開催済みの全イベント」です。未来の予定は含みません。</p>
+      </div>
+      <div class="panel">
+        <h2>月別参加数 <span>参加した現場の月ごとの件数</span></h2>
+        <div class="mchart" id="mChart"></div>
+        <p class="cap">棒は参加した現場の件数です。未来の予定は含みません。</p>
       </div>
       <div class="panel">
         <h2>都道府県マップ <span>参加した都道府県が光ります</span></h2>
@@ -533,6 +546,15 @@ function refresh(){
     '<div class="sc"><small>開催済み</small><b>'+s.held+'<i>件</i></b></div>';
   $('#rateBar').style.width=Math.min(100,s.rate)+'%';
   $('#rateSub').textContent=s.att.length+' / '+s.held;
+  var byMonth=[0,0,0,0,0,0,0,0,0,0,0,0];
+  s.att.forEach(function(e){byMonth[+e.date.slice(5,7)-1]++;});
+  var mx=Math.max.apply(null,byMonth.concat([1]));
+  $('#mChart').innerHTML=byMonth.map(function(n,i){
+    var h=Math.round(n/mx*100);
+    return '<div class="mcol"><span class="mval'+(n?'':' zero')+'">'+n+'</span>'+
+      '<div class="mbar-wrap"><div class="mbar'+(n?'':' zero')+'" style="height:'+(n?Math.max(h,5):0)+'%"></div></div>'+
+      '<span class="mlab">'+(i+1)+'月</span></div>';
+  }).join('');
   updateMap(s);
   var order=PREFS.map(function(x){return x[0];}).concat(['海外']);
   var keys=Object.keys(s.byPref).filter(function(k){return s.byPref[k].all>0;}).sort(function(a,b){
