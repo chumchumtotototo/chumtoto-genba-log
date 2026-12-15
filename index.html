@@ -720,7 +720,7 @@ function drawCard(r){
   c.save();c.translate(121,1284);
   MAP_NAMES.forEach(function(n,idx){
     var i=r.byPref[n], p=new Path2D(MAP_PATHS[idx]);
-    if(i&&i.att>0) c.fillStyle=(o.key==='all'?'#FF6B9D':o.hex);
+    if(i&&i.att>0) c.fillStyle='#FF6B9D';
     else if(i&&i.all>0) c.fillStyle='#c9a7ff';
     else c.fillStyle='#e3d6df';
     c.fill(p,'evenodd');
@@ -732,7 +732,7 @@ function drawCard(r){
   var legY=1788, gAtt=0, gHas=0, gNone=0;
   MAP_NAMES.forEach(function(n){var i=r.byPref[n];if(i&&i.att>0)gAtt++;else if(i&&i.all>0)gHas++;else gNone++;});
   var legs=[
-    {l:'参加あり '+gAtt,c:(o.key==='all'?'#FF6B9D':o.hex)},
+    {l:'参加あり '+gAtt,c:'#FF6B9D'},
     {l:'開催あり・未参加 '+gHas,c:'#c9a7ff'},
     {l:'開催なし '+gNone,c:'#e3d6df'}
   ];
@@ -744,9 +744,8 @@ function drawCard(r){
   });
   var ov=r.byPref['海外']||{att:0,all:0};
   if(ov.all>0){
-    c.textAlign='right';c.fillStyle='#f5f0f2';c.font='800 24px '+FONT;
-    c.fillText('香港：'+(ov.att>0?ov.att+'回参加':'開催あり・未参加'),W-100,legY+19);
-    c.textAlign='left';
+    c.fillStyle='#f5f0f2';c.font='800 24px '+FONT;
+    c.fillText('香港：'+(ov.att>0?ov.att+'回参加':'開催あり・未参加'),100,legY+63);
   }
   // footer
   c.textAlign='center';c.fillStyle=o.key==='all'?'#FF6B9D':o.hex;c.font='700 30px '+FONT;c.fillText('#ChumToto  #現場ログ2026',W/2,1900);
